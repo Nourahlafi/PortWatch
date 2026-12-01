@@ -5,3 +5,4 @@ scans/
 report.html
 report.json
 .vscode/
+portwatch_report.*
