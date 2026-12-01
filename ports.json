@@ -1,0 +1,23 @@
+{
+  "21":    {"service": "FTP",        "risk": "high",   "why": "Sends passwords and files in plain text.", "fix": "Disable it, or use SFTP/FTPS instead."},
+  "22":    {"service": "SSH",        "risk": "low",    "why": "Encrypted remote access. Safe if passwords are strong.", "fix": "Use key-based login and disable password login."},
+  "23":    {"service": "Telnet",     "risk": "high",   "why": "Old remote access with no encryption. Anyone on the network can read it.", "fix": "Disable Telnet and use SSH."},
+  "25":    {"service": "SMTP",       "risk": "medium", "why": "Mail server. Open relays get abused for spam.", "fix": "Close it unless you run a mail server."},
+  "53":    {"service": "DNS",        "risk": "low",    "why": "Name resolution. Can be abused for amplification attacks.", "fix": "Restrict to your own network."},
+  "80":    {"service": "HTTP",       "risk": "low",    "why": "Web server without encryption.", "fix": "Redirect to HTTPS and keep the web software updated."},
+  "110":   {"service": "POP3",       "risk": "medium", "why": "Mail retrieval, often without encryption.", "fix": "Use POP3S (995) or close it."},
+  "135":   {"service": "RPC",        "risk": "medium", "why": "Windows RPC. Normal on Windows but a target on public networks.", "fix": "Keep Windows Firewall on and set Wi-Fi to Public on untrusted networks."},
+  "139":   {"service": "NetBIOS",    "risk": "medium", "why": "Old Windows file sharing. Leaks device info.", "fix": "Disable NetBIOS over TCP/IP if you do not need it."},
+  "143":   {"service": "IMAP",       "risk": "medium", "why": "Mail access, often without encryption.", "fix": "Use IMAPS (993) or close it."},
+  "443":   {"service": "HTTPS",      "risk": "low",    "why": "Encrypted web server.", "fix": "Keep certificates and web software updated."},
+  "445":   {"service": "SMB",        "risk": "medium", "why": "Windows file sharing. It was the target of WannaCry.", "fix": "Keep Windows updated, firewall on, and turn off file sharing if unused."},
+  "1433":  {"service": "MSSQL",      "risk": "high",   "why": "Database exposed to the network.", "fix": "Allow only localhost or trusted IPs."},
+  "3306":  {"service": "MySQL",      "risk": "high",   "why": "Database exposed to the network.", "fix": "Bind to 127.0.0.1 and use strong passwords."},
+  "3389":  {"service": "RDP",        "risk": "high",   "why": "Remote Desktop is a top target for brute force and ransomware.", "fix": "Disable it, or put it behind a VPN with strong passwords."},
+  "5432":  {"service": "PostgreSQL", "risk": "medium", "why": "Database exposed to the network.", "fix": "Bind to localhost or trusted IPs only."},
+  "5900":  {"service": "VNC",        "risk": "high",   "why": "Remote screen control, often weakly protected.", "fix": "Disable it or tunnel through SSH/VPN."},
+  "6379":  {"service": "Redis",      "risk": "high",   "why": "Often runs with no password.", "fix": "Bind to localhost and set a password."},
+  "8000":  {"service": "HTTP-Alt",   "risk": "low",    "why": "Usually a development web server.", "fix": "Stop it when you are not using it."},
+  "8080":  {"service": "HTTP-Alt",   "risk": "low",    "why": "Alternative web port, often a proxy or dev server.", "fix": "Make sure you know which program opened it."},
+  "27017": {"service": "MongoDB",    "risk": "high",   "why": "Many exposed databases were leaked this way.", "fix": "Bind to localhost and enable authentication."}
+}

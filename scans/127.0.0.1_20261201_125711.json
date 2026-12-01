@@ -1,0 +1,24 @@
+{
+  "target": "127.0.0.1",
+  "ip": "127.0.0.1",
+  "time": "2026-12-01 12:57:11",
+  "ports_scanned": 1024,
+  "results": [
+    {
+      "port": 135,
+      "service": "RPC",
+      "risk": "medium",
+      "why": "Windows RPC. Normal on Windows but a target on public networks.",
+      "fix": "Keep Windows Firewall on and set Wi-Fi to Public on untrusted networks.",
+      "banner": ""
+    },
+    {
+      "port": 445,
+      "service": "SMB",
+      "risk": "medium",
+      "why": "Windows file sharing. It was the target of WannaCry.",
+      "fix": "Keep Windows updated, firewall on, and turn off file sharing if unused.",
+      "banner": ""
+    }
+  ]
+}
